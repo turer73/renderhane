@@ -23,7 +23,7 @@
     "@fal-ai/client": "^1.9.3",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.5.0",
-    "@sentry/nextjs": "^10.72.0",
+    "@sentry/nextjs": "^10.78.2",
     "@supabase/ssr": "^0.8.0",
     "@supabase/supabase-js": "^2.97.0",
     "@swc/helpers": "^0.5.20",
