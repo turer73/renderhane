@@ -610,7 +610,7 @@ def build_product_relief(
     )
 
     Image.fromarray(
-        np.round(grid_relief * 65535.0).astype(np.uint16), mode="I;16"
+        np.round(grid_relief * 65535.0).astype(np.uint16)
     ).save(relief_path)
     Image.fromarray((cells * 255).astype(np.uint8), mode="L").save(mask_output_path)
 

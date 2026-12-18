@@ -199,7 +199,6 @@ def test_finalizer_fails_source_provenance_mismatch(tmp_path: Path) -> None:
     packaged_source = package / "source/relief-map-16.png"
     Image.fromarray(
         np.full((64, 64), 16384, dtype=np.uint16),
-        mode="I;16",
     ).save(packaged_source)
     # Exercise the cross-report provenance checks even if the unsigned manifest
     # artifact record was refreshed by an external caller.
