@@ -22,7 +22,7 @@ def test_absolute_mode_preserves_low_uint16_code_values(tmp_path: Path) -> None:
     relief_path = tmp_path / "relief-16.png"
     mask_path = tmp_path / "mask.png"
     output = tmp_path / "output"
-    Image.fromarray(relief, mode="I;16").save(relief_path)
+    Image.fromarray(relief).save(relief_path)
     _mask(mask_path)
 
     report = build_product_relief(
@@ -66,7 +66,7 @@ def test_absolute_mode_rejects_uint16_tiff_mislabeled_as_png_source(
     relief_path = tmp_path / "relief-16.tiff"
     mask_path = tmp_path / "mask.png"
     relief = np.full((64, 64), 32768, dtype=np.uint16)
-    Image.fromarray(relief, mode="I;16").save(relief_path)
+    Image.fromarray(relief).save(relief_path)
     _mask(mask_path)
 
     with pytest.raises(ValueError, match="16-bit grayscale PNG"):

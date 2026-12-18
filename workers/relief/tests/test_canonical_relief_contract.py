@@ -23,7 +23,7 @@ def test_absolute_canonical_map_preserves_declared_height_fractions(tmp_path: Pa
     relief_path = tmp_path / "canonical-16.png"
     mask_path = tmp_path / "mask.png"
     output = tmp_path / "output"
-    Image.fromarray(np.round(relief * 65535).astype(np.uint16), mode="I;16").save(relief_path)
+    Image.fromarray(np.round(relief * 65535).astype(np.uint16)).save(relief_path)
     Image.fromarray(mask, mode="L").save(mask_path)
 
     report = build_product_relief(
@@ -62,7 +62,7 @@ def test_robust_mode_is_explicit_and_not_the_canonical_default(tmp_path: Path) -
     mask = np.ones((64, 64), dtype=np.uint8) * 255
     relief_path = tmp_path / "candidate-16.png"
     mask_path = tmp_path / "mask.png"
-    Image.fromarray(np.round(relief * 65535).astype(np.uint16), mode="I;16").save(relief_path)
+    Image.fromarray(np.round(relief * 65535).astype(np.uint16)).save(relief_path)
     Image.fromarray(mask, mode="L").save(mask_path)
 
     absolute = build_product_relief(

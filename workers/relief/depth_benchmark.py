@@ -309,7 +309,7 @@ def score_candidate(
 
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / f"{spec.candidate_id}-normalised-16.png"
-    Image.fromarray(np.round(selected * 65535.0).astype(np.uint16), mode="I;16").save(output_path)
+    Image.fromarray(np.round(selected * 65535.0).astype(np.uint16)).save(output_path)
 
     return CandidateScore(
         candidate_id=spec.candidate_id,

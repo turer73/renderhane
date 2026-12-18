@@ -39,7 +39,7 @@ def _fixture(directory: Path, size: int = 128) -> dict[str, Path]:
         "white": directory / "white.png",
         "varnish": directory / "varnish.png",
     }
-    Image.fromarray(np.round(relief * 65535).astype(np.uint16), mode="I;16").save(paths["relief"])
+    Image.fromarray(np.round(relief * 65535).astype(np.uint16)).save(paths["relief"])
     Image.fromarray((mask * 255).astype(np.uint8), mode="L").save(paths["mask"])
     Image.fromarray(rgba, mode="RGBA").save(paths["uv"])
     Image.fromarray((mask * 255).astype(np.uint8), mode="L").save(paths["white"])

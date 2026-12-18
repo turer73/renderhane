@@ -34,7 +34,7 @@ def _write_round_fixture(directory: Path, size: int = 128) -> tuple[Path, Path]:
 
     relief_path = directory / "relief-map-16.png"
     mask_path = directory / "mask.png"
-    Image.fromarray(np.round(relief * 65535).astype(np.uint16), mode="I;16").save(relief_path)
+    Image.fromarray(np.round(relief * 65535).astype(np.uint16)).save(relief_path)
     Image.fromarray((mask * 255).astype(np.uint8), mode="L").save(mask_path)
     return relief_path, mask_path
 

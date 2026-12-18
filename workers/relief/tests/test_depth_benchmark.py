@@ -39,7 +39,7 @@ def _write_inputs(directory: Path) -> Path:
         ("inverted.png", inverted),
         ("wrong.png", wrong),
     ):
-        Image.fromarray(np.round(array * 65535).astype(np.uint16), mode="I;16").save(directory / name)
+        Image.fromarray(np.round(array * 65535).astype(np.uint16)).save(directory / name)
     Image.fromarray(labels, mode="L").save(directory / "labels.png")
     Image.fromarray((silhouette * 255).astype(np.uint8), mode="L").save(directory / "silhouette.png")
     Image.fromarray((text_mask * 255).astype(np.uint8), mode="L").save(directory / "text.png")
@@ -90,7 +90,7 @@ def test_depth_benchmark_rejects_canvas_mismatch(tmp_path: Path) -> None:
     manifest = _write_inputs(tmp_path / "inputs")
     payload = json.loads(manifest.read_text(encoding="utf-8"))
     wrong = np.zeros((95, 96), dtype=np.uint16)
-    Image.fromarray(wrong, mode="I;16").save(manifest.parent / "mismatch.png")
+    Image.fromarray(wrong).save(manifest.parent / "mismatch.png")
     payload["candidates"] = [{"id": "mismatch", "path": "mismatch.png"}]
     manifest.write_text(json.dumps(payload), encoding="utf-8")
 

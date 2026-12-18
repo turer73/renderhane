@@ -31,7 +31,7 @@ def test_rear_magnet_pocket_forces_physical_bridge_warning(tmp_path: Path) -> No
     relief_path = fixture / "relief.png"
     mask_path = fixture / "mask.png"
     uv_path = fixture / "uv.png"
-    Image.fromarray(np.round(relief * 65535).astype(np.uint16), mode="I;16").save(relief_path)
+    Image.fromarray(np.round(relief * 65535).astype(np.uint16)).save(relief_path)
     Image.fromarray((mask * 255).astype(np.uint8), mode="L").save(mask_path)
     Image.fromarray(rgba, mode="RGBA").save(uv_path)
 
