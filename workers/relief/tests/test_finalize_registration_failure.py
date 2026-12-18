@@ -49,7 +49,7 @@ def _build_simple_package(
     mask = np.full((size, size), 255, dtype=np.uint8)
     relief_path = tmp_path / "relief.png"
     mask_path = tmp_path / "mask.png"
-    Image.fromarray(relief, mode="I;16").save(relief_path)
+    Image.fromarray(relief).save(relief_path)
     Image.fromarray(mask, mode="L").save(mask_path)
     artwork: dict[str, Path] = {}
     if complete_artwork:
@@ -104,7 +104,7 @@ def test_finalizer_fails_shifted_geometry_registration(tmp_path: Path) -> None:
     relief_path = fixture / "relief.png"
     mask_path = fixture / "mask.png"
     uv_path = fixture / "uv.png"
-    Image.fromarray(np.round(relief * 65535).astype(np.uint16), mode="I;16").save(relief_path)
+    Image.fromarray(np.round(relief * 65535).astype(np.uint16)).save(relief_path)
     Image.fromarray((source_mask * 255).astype(np.uint8), mode="L").save(mask_path)
     Image.fromarray(rgba, mode="RGBA").save(uv_path)
 
@@ -199,7 +199,6 @@ def test_finalizer_fails_source_provenance_mismatch(tmp_path: Path) -> None:
     packaged_source = package / "source/relief-map-16.png"
     Image.fromarray(
         np.full((64, 64), 16384, dtype=np.uint16),
-        mode="I;16",
     ).save(packaged_source)
     # Exercise the cross-report provenance checks even if the unsigned manifest
     # artifact record was refreshed by an external caller.

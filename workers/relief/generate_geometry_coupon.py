@@ -88,7 +88,7 @@ def generate_geometry_coupon(
     preview_path = output_dir / "geometry-coupon-preview.png"
     manifest_path = output_dir / "geometry-coupon-manifest.json"
 
-    Image.fromarray(np.round(relief * 65535.0).astype(np.uint16), mode="I;16").save(relief_path)
+    Image.fromarray(np.round(relief * 65535.0).astype(np.uint16)).save(relief_path)
     Image.fromarray((mask * 255).astype(np.uint8), mode="L").save(mask_path)
     Image.fromarray(np.round(relief * 255.0).astype(np.uint8), mode="L").save(preview_path)
 

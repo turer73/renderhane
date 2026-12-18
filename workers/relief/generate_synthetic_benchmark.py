@@ -97,7 +97,7 @@ def generate(output_dir: Path, width: int = 256, height: int = 192) -> dict[str,
     text_vector_path = output_dir / "text-vector.svg"
     manifest_path = output_dir / "fixture-manifest.json"
 
-    Image.fromarray(relief_u16, mode="I;16").save(relief_path)
+    Image.fromarray(relief_u16).save(relief_path)
     Image.fromarray(mask_u8, mode="L").save(mask_path)
     Image.fromarray(preview_u8, mode="L").save(preview_path)
     _write_text_vector(text_vector_path, width, height)
